@@ -12,6 +12,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { Line2 } from 'three/examples/jsm/lines/Line2.js';
 import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
+import { createModules } from './modules.js';
 
 // Énergie : cyan électrique (accent de l’interface : ambre/or des pastilles).
 const ACID = new THREE.Color('#8eeaff');
@@ -659,6 +660,8 @@ export function start() {
     const out = new THREE.Vector3();
     return ray.ray.intersectPlane(plane, out) ? out : null;
   }
+  // Modules personnels (danse, piano, livre, prompt, basket, manga).
+  const modules = createModules({ scene, camera, toBoard, burst, host });
 
   function layout() {
     const hostRect = host.getBoundingClientRect();
@@ -731,6 +734,12 @@ export function start() {
     }
     legs.instanceMatrix.needsUpdate = pads.instanceMatrix.needsUpdate = true;
 
+    // Modules : placés hors des boutons, du processeur et du titre.
+    const avoid = [...document.querySelectorAll('[data-project], .processor, .intro .w, .intro .lede, .header')]
+      .map(el => el.getBoundingClientRect()).filter(r => r.width)
+      .map(r => ({ left: r.left - hostRect.left, right: r.right - hostRect.left, top: r.top - hostRect.top, bottom: r.bottom - hostRect.top }));
+    modules.layout({ W, H, hostRect, avoid });
+
     // Pistes vers les broches des boutons.
     for (const t of traces.values()) { traceGroup.remove(t.mesh, t.ring, t.hole); t.mesh.geometry.dispose(); }
     const targets = pins.map(pin => {
@@ -776,6 +785,7 @@ export function start() {
   function scatter(minX, maxX, minZ, maxZ) {
     const r = rng(2026);
     const near = (x, z, pad) => {
+      for (const f of modules.footprints) if (Math.abs(x - f.x) < f.hw + pad + .3 && Math.abs(z - f.z) < f.hd + pad + .3) return true;
       if (Math.abs(x - chipCenter.x) < chipHalf * 1.6 + pad && Math.abs(z - chipCenter.z) < chipHalf * 1.6 + pad) return true;
       for (const t of traces.values()) for (let i = 1; i < t.pts.length; i++) {
         const a = t.pts[i - 1], b = t.pts[i];
@@ -940,6 +950,7 @@ export function start() {
     key.position.x = keyBase.x + Math.sin(time * .11) * keySpan * .25;
     key.position.z = keyBase.z + Math.cos(time * .09) * keySpan * .12;
 
+    modules.update(dt, time);
     composer.render(dt);
 
     // Qualité adaptative : on réduit la définition si l'appareil peine.
