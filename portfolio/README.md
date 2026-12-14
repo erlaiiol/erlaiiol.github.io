@@ -64,6 +64,14 @@ cp ../JackStickChan-WebDemo/export/web/* games/jackstick-chan/ # après l’expo
 
 Aucun fichier ne dépasse 100 Mo, la limite de GitHub. Le plus gros est `games/zombierushr/index.pck`, avec environ 96 Mo. Les exports n’utilisent pas les threads : GitHub Pages les sert sans en-têtes COOP/COEP. Le serveur local `scripts/serve-pages.py` envoie le type MIME `application/wasm` nécessaire.
 
+
+## Scène 3D et style
+
+- `assets/js/pcb-scene.js` : carte électronique photoréaliste en three.js (r187, inclus dans le fichier). La puce se pose sur l’image du processeur et chaque piste de cuivre rejoint la broche du bouton de son projet ; la mise en page HTML reste donc la référence. Particules en suspension, impulsions et surtensions sur les pistes, arcs électriques (lignes épaisses Line2), étincelles au survol, bloom, puis un filtre final : alvéoles hexagonales invisibles qui ondulent comme une lentille d’eau, gouttes de pluie qui glissent, trame d’écran fine, grain, aberration chromatique et vignette. Sans WebGL 2, l’ancienne scène SVG reste affichée. Qualité réduite automatiquement si l’appareil peine ; image fixe si « réduire les animations » est activé. Source lisible et commande de build : `src/`.
+- Bulles de projet : verre fumé avec flou d’arrière-plan, grain, inclinaison 3D et reflet qui suivent le pointeur, titre en dégradé or avec glitch, textes qui entrent par balayage et flou gaussien, descriptions décodées caractère par caractère. Plans en profondeur : titre très en avant, descriptions en retrait, verre au fond ; la carte se balance doucement et suit le pointeur. Après ~3 s de survol, la description longue (`details` de chaque projet dans `script.js`) remplace le résumé et défile seule ; la molette reprend la main.
+- Palette : ambre/or (`--acid`, nom conservé) et cuivre pour l’interface, cyan électrique pour l’énergie dans la scène 3D. Polices auto-hébergées : Syne, Inter Tight, JetBrains Mono (OFL, `assets/fonts/`).
+- Badges App Store et Google Play au format des badges officiels (logos des marques, liens vers les fiches de ChoreoLock).
+
 ## Intégration
 
 Pour changer un projet, modifier son objet dans `projects` (`script.js`) et le libellé de son bouton dans `index.html` (nom et sous-titre `<small>`).

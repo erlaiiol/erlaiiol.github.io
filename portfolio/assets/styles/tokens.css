@@ -1,13 +1,25 @@
+@font-face { font-family: 'Syne'; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/syne-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Syne'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/syne-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Syne'; font-style: normal; font-weight: 800; font-display: swap; src: url('../fonts/syne-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../fonts/inter-tight-latin-wght-normal.woff2') format('woff2-variations'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('../fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
 :root {
   color-scheme: dark;
-  --ink: #080d0c;
-  --forest: #18362b;
-  --trace: #377b59;
-  --acid: #d5f64a;
-  --paper: #f0f2e9;
-  --muted: #a9b6a5;
-  --grid: #244c3b;
-  --font-body: 'Arial', sans-serif;
-  --font-display: 'Arial Narrow', 'Impact', sans-serif;
-  --font-mono: 'SFMono-Regular', Consolas, monospace;
+  --ink: #050807;
+  --forest: #102a20;
+  --trace: #3b6f56;
+  /* Accent ambré (ex-vert acide) : or des pastilles ENIG et cuivre des pistes. */
+  --acid: #e9b966;
+  --acid-hi: #ffdca0;
+  --copper: #c97c43;
+  --energy: #8eeaff;
+  --paper: #f2efe6;
+  --muted: #a7b2a6;
+  --grid: #1d3a2e;
+  --glass: rgba(10, 18, 15, .62);
+  --font-body: 'Inter Tight', 'Arial', sans-serif;
+  --font-display: 'Syne', 'Arial Narrow', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
 }

@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio d’Eliott, développeur d’applications : LaProd, FactureLe, ChoreoLock et deux jeux Godot jouables dans le navigateur.">
-  <meta name="theme-color" content="#080d0c">
+  <meta name="theme-color" content="#050807">
   <title>Eliott — Développeur d’applications</title>
   <link rel="icon" type="image/svg+xml" href="./assets/svg/logo.svg">
+  <link rel="preload" href="./assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/styles/tokens.css">
   <link rel="stylesheet" href="./styles.css">
   <script src="./script.js" defer></script>
+  <script type="module" src="./assets/js/pcb-scene.js"></script>
 </head>
 <body>
   <header class="header">
@@ -33,20 +36,35 @@
         </svg>
         <img class="processor" src="./assets/svg/processor.svg" width="400" height="400" alt="Processeur Eliott, terminal ASCII : rust, harness, claude code, codex, python, angular21, godot, swift et kotlin">
         <div class="project-list" role="group" aria-label="Choisir un projet">
-          <button class="project project-1" data-project="1" aria-pressed="false" aria-controls="project-detail"><img src="./assets/svg/project-web.svg" alt="" width="70" height="70"><span><strong>LaProd</strong><small>Plateforme musicale</small></span><i aria-hidden="true"></i></button>
-          <button class="project project-2" data-project="2" aria-pressed="false" aria-controls="project-detail"><img src="./assets/svg/project-chart.svg" alt="" width="70" height="70"><span><strong>FactureLe</strong><small>Devis et factures</small></span><i aria-hidden="true"></i></button>
-          <button class="project project-3" data-project="3" aria-pressed="true" aria-controls="project-detail"><img src="./assets/svg/project-mobile.svg" alt="" width="70" height="70"><span><strong>ChoreoLock</strong><small>App iOS · Android</small></span><i aria-hidden="true"></i></button>
-          <button class="project project-4" data-project="4" aria-pressed="false" aria-controls="project-detail"><img src="./assets/svg/project-shooter.svg" alt="" width="70" height="70"><span><strong>ZombieRushr</strong><small>Jeu · démo jouable</small></span><i aria-hidden="true"></i></button>
-          <button class="project project-5" data-project="5" aria-pressed="false" aria-controls="project-detail"><img src="./assets/svg/project-fight.svg" alt="" width="70" height="70"><span><strong>JackStick Chan</strong><small>Jeu · démo jouable</small></span><i aria-hidden="true"></i></button>
+          <button class="project project-1" data-project="1" aria-pressed="false" aria-controls="project-detail"><img class="app-icon" src="./assets/images/apps/laprod.png" alt="" width="70" height="70"><span><strong>LaProd</strong><small>Plateforme musicale</small></span><i aria-hidden="true"></i></button>
+          <button class="project project-2" data-project="2" aria-pressed="false" aria-controls="project-detail"><img class="app-icon" src="./assets/images/apps/facturele.png" alt="" width="70" height="70"><span><strong>FactureLe</strong><small>Devis et factures</small></span><i aria-hidden="true"></i></button>
+          <button class="project project-3" data-project="3" aria-pressed="false" aria-controls="project-detail"><img class="app-icon" src="./assets/images/apps/choreolock.png" alt="" width="70" height="70"><span><strong>ChoreoLock</strong><small>App iOS · Android</small></span><i aria-hidden="true"></i></button>
+          <button class="project project-4" data-project="4" aria-pressed="false" aria-controls="project-detail"><img class="app-icon" src="./assets/images/apps/zombierushr.png" alt="" width="70" height="70"><span><strong>ZombieRushr</strong><small>Jeu · démo jouable</small></span><i aria-hidden="true"></i></button>
+          <button class="project project-5" data-project="5" aria-pressed="false" aria-controls="project-detail"><img class="app-icon" src="./assets/images/apps/jackstick-chan.png" alt="" width="70" height="70"><span><strong>JackStick Chan</strong><small>Jeu · démo jouable</small></span><i aria-hidden="true"></i></button>
         </div>
         <img class="decor decor-top" src="./assets/svg/circuit-decor.svg" alt="" width="400" height="180">
         <img class="decor decor-bottom" src="./assets/svg/circuit-decor.svg" alt="" width="400" height="180">
       </div>
-      <aside id="project-detail" class="detail" aria-labelledby="detail-title">
-        <p class="detail-note" data-detail="kind">Application mobile</p>
-        <h2 id="detail-title" aria-live="polite" aria-atomic="true">ChoreoLock</h2>
-        <dl><div><dt>Le besoin</dt><dd data-detail="need"></dd></div><div><dt>Mon travail</dt><dd data-detail="work"></dd></div><div><dt>Le résultat</dt><dd data-detail="result"></dd></div></dl>
-        <div id="project-links" class="links"></div>
+      <aside id="project-detail" class="detail" aria-labelledby="detail-title" aria-hidden="true">
+        <div class="card">
+          <div class="glass" aria-hidden="true"></div>
+          <div class="glare" aria-hidden="true"></div>
+          <p class="detail-note anim" style="--i:0" data-detail="kind"></p>
+          <h2 id="detail-title" class="anim" style="--i:1" data-text=""></h2>
+          <div class="body">
+            <dl>
+              <div class="anim" style="--i:2"><dt>Le besoin</dt><dd data-detail="need"></dd></div>
+              <div class="anim" style="--i:3"><dt>Mon travail</dt><dd data-detail="work"></dd></div>
+              <div class="anim" style="--i:4"><dt>Le résultat</dt><dd data-detail="result"></dd></div>
+            </dl>
+            <section class="details" aria-label="Description détaillée" aria-hidden="true">
+              <p class="details-head">En détail <span aria-hidden="true">— défilement automatique</span></p>
+              <div class="details-window"><div class="details-track"></div></div>
+            </section>
+          </div>
+          <div class="dwell anim" style="--i:5" aria-hidden="true"><span></span><em>Restez pour le détail complet</em></div>
+          <div id="project-links" class="links anim" style="--i:6"></div>
+        </div>
       </aside>
     </section>
     <noscript><p>Activez JavaScript pour sélectionner les projets et lancer les démos. Les démos restent accessibles directement : <a href="./games/zombierushr/index.html">ZombieRushr</a>, <a href="./games/jackstick-chan/index.html">JackStick Chan</a>.</p></noscript>
