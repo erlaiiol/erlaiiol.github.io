@@ -322,3 +322,14 @@ body.is-pinned .circuit { z-index: 20; }
   .pager { gap: 4px; margin-top: 8px; } .pager button { padding: 6px 7px 8px; font-size: .58rem; letter-spacing: .04em; }
   .links { margin-top: 10px; }
 }
+
+/* Fiche épinglée : verre plus dense pour que rien ne transparaisse sous le texte. */
+.detail.pinned .glass { background: linear-gradient(155deg, rgba(24,36,30,.97), rgba(7,11,10,.98) 52%, rgba(14,20,17,.97)); }
+/* Toutes les pages ont la même hauteur : la fenêtre « En détail » prend la place disponible. */
+.details-window { min-height: clamp(150px, calc(100svh - 470px), 300px); max-height: clamp(150px, calc(100svh - 470px), 300px); }
+.detail.pinned .details-window { min-height: clamp(170px, calc(100svh - 440px), 320px); max-height: clamp(170px, calc(100svh - 440px), 320px); }
+@media (max-width: 760px) {
+  .pin-veil { background: #030605eb; }
+  .detail.pinned .details-window { min-height: clamp(130px, calc(100svh - 500px), 340px); max-height: clamp(130px, calc(100svh - 500px), 340px); }
+  .detail .pane-1 dd { font-size: .8rem; }
+}
