@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Circuit vivant — Éléments visuels</title>
+  <link rel="icon" href="./assets/svg/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles/tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .kit { max-width: 1200px; margin: 40px auto; padding: 0 24px; }
+    .kit h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+    .lead { max-width: 740px; color: var(--muted); }
+    .assets { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,270px),1fr)); gap: 22px; margin: 32px 0; }
+    .asset { margin: 0; border: 1px solid var(--trace); background: var(--ink); border-radius: 12px; overflow: hidden; }
+    .asset .preview { height: 245px; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(#13231e 0% 25%,#0b1712 0% 50%) 0 0 / 24px 24px; }
+    .asset img { width: 140px; height: 140px; object-fit: contain; }
+    .asset.cpu .preview { height: 300px; }
+    .asset.cpu img { width: min(100%, 300px); height: 300px; }
+    .asset figcaption { padding: 18px; }
+    .asset h2 { margin: 0 0 7px; font-size: 1.1rem; }
+    .asset p { margin: 0 0 12px; color: var(--muted); font-size: .875rem; }
+    .asset a { display: inline-block; color: var(--acid); border-bottom: 1px solid; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0 36px; }
+    .swatch { display: flex; align-items: center; gap: 10px; font: .875rem var(--font-mono); }
+    .swatch i { display: inline-block; width: 32px; height: 32px; border: 1px solid var(--muted); border-radius: 50%; background: var(--swatch); }
+    .reference { width: 100%; height: auto; border: 1px solid var(--trace); margin: 16px 0; }
+    .notice { padding: 20px; border-left: 3px solid var(--acid); background: var(--forest); }
+  </style>
+</head>
+<body>
+  <header class="header"><a class="brand" href="./index.html"><img src="./assets/svg/logo.svg" width="45" height="45" alt=""><span>ELIOTT</span></a><nav><a href="./index.html">Démonstration</a></nav></header>
+  <main class="kit">
+    <p class="eyebrow">Circuit vivant / Bibliothèque visuelle</p>
+    <h1>Chaque élément.<br><span>Indépendant.</span></h1>
+    <p class="lead">Le processeur, les cinq icônes et les détails de circuit sont séparés. Les SVG ont un fond transparent et restent nets à toute taille. Le damier ci-dessous sert à visualiser la transparence.</p>
+    <div class="swatches" aria-label="Palette"><span class="swatch"><i style="--swatch:#080d0c"></i>#080D0C</span><span class="swatch"><i style="--swatch:#18362b"></i>#18362B</span><span class="swatch"><i style="--swatch:#377b59"></i>#377B59</span><span class="swatch"><i style="--swatch:#d5f64a"></i>#D5F64A</span><span class="swatch"><i style="--swatch:#f0f2e9"></i>#F0F2E9</span></div>
+    <div class="assets">
+      <figure class="asset cpu"><div class="preview"><img src="./assets/svg/processor.svg" alt="Processeur avec terminal ASCII : rust, harness, claude code, codex, python, angular21, godot, swift et kotlin"></div><figcaption><h2>Processeur · SVG ASCII</h2><p>Terminal intégré : rust, harness, claude code, codex, python, angular21, godot, swift et kotlin. Texte, broches et contours éditables.</p><a href="./assets/svg/processor.svg" download>Télécharger le SVG</a></figcaption></figure>
+      <figure class="asset cpu"><div class="preview"><img src="./assets/images/processor.png" alt="Processeur texturé avec inscriptions ASCII : rust, harness, claude code, codex, python, angular21, godot, swift et kotlin"></div><figcaption><h2>Processeur · PNG ASCII</h2><p>Image transparente modifiée avec ImageGen : les neuf noms sont inscrits dans la plaque façon terminal ASCII.</p><a href="./assets/images/processor.png" download>Télécharger le PNG</a></figcaption></figure>
+      <figure class="asset"><div class="preview"><img src="./assets/svg/logo.svg" alt="Monogramme E en circuit"></div><figcaption><h2>Monogramme</h2><p>Pour la navigation, le favicon et la signature.</p><a href="./assets/svg/logo.svg" download>Télécharger le SVG</a></figcaption></figure>
+      <figure class="asset"><div class="preview"><img src="./assets/svg/project-web.svg" alt="Icône de fenêtre web"></div><figcaption><h2>Projet 01 · Web</h2><p>Icône provisoire indépendante du nom du projet.</p><a href="./assets/svg/project-web.svg" download>Télécharger le SVG</a></figcaption></figure>
+      <figure class="asset"><div class="preview"><img src="./assets/svg/project-layers.svg" alt="Icône de couches superposées"></div><figcaption><h2>Projet 02 · Couches</h2><p>Trois aplats dans les couleurs de la palette.</p><a href="./assets/svg/project-layers.svg" download>Télécharger le SVG</a></figcaption></figure>
+      <figure class="asset"><div class="preview"><img src="./assets/svg/project-mobile.svg" alt="Icône de téléphone"></div><figcaption><h2>Projet 03 · Mobile</h2><p>Écran et composants en aplats vectoriels.</p><a href="./assets/svg/project-mobile.svg" download>Télécharger le SVG</a></figcaption></figure>
+      <figure class="asset"><div class="preview"><img src="./assets/svg/project-chart.svg" alt="Icône de graphique à barres"></div><figcaption><h2>Projet 04 · Données</h2><p>Graphique simple, lisible à petite taille.</p><a href="./assets/svg/project-chart.svg" download>Télécharger le SVG</a></figcaption></figure>
+      <figure class="asset"><div class="preview"><img src="./assets/svg/project-tools.svg" alt="Icône d’engrenage"></div><figcaption><h2>Projet 05 · Outils</h2><p>Engrenage avec un cœur vert acide.</p><a href="./assets/svg/project-tools.svg" download>Télécharger le SVG</a></figcaption></figure>
+      <figure class="asset"><div class="preview"><img src="./assets/svg/circuit-decor.svg" alt="Détails de circuit décoratifs" style="width:90%;height:auto"></div><figcaption><h2>Décor de circuit</h2><p>Couche indépendante pour le mouvement au curseur.</p><a href="./assets/svg/circuit-decor.svg" download>Télécharger le SVG</a></figcaption></figure>
+    </div>
+    <p class="notice">Les cartes et les textes sont reconstruits en HTML/CSS. Les cinq fils sont des tracés SVG indépendants dans la démonstration : ils peuvent changer de couleur et recevoir une impulsion sans modifier les images.</p>
+    <h2>Maquette de référence approuvée</h2>
+    <p class="lead">Cette image conserve la direction artistique initiale. Les fichiers séparés en sont des adaptations destinées à l’intégration web.</p>
+    <img class="reference" src="./design/reference.png" alt="Maquette approuvée du portfolio avec processeur central et cinq projets reliés" width="1536" height="1024" loading="lazy">
+  </main>
+</body>
+</html>

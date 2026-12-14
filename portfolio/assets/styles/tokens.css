@@ -1,0 +1,13 @@
+:root {
+  color-scheme: dark;
+  --ink: #080d0c;
+  --forest: #18362b;
+  --trace: #377b59;
+  --acid: #d5f64a;
+  --paper: #f0f2e9;
+  --muted: #a9b6a5;
+  --grid: #244c3b;
+  --font-body: 'Arial', sans-serif;
+  --font-display: 'Arial Narrow', 'Impact', sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, monospace;
+}

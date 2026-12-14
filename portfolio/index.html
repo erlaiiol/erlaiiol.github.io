@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio d’Eliott, développeur d’applications : LaProd, FactureLe, ChoreoLock et deux jeux Godot jouables dans le navigateur.">
+  <meta name="theme-color" content="#080d0c">
+  <title>Eliott — Développeur d’applications</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/svg/logo.svg">
+  <link rel="stylesheet" href="./assets/styles/tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#accueil" aria-label="Eliott, accueil"><img src="./assets/svg/logo.svg" width="45" height="45" alt=""><span>ELIOTT</span></a>
+    <nav aria-label="Navigation principale"><a href="#projets">Projets</a><a href="./asset-kit.html">Éléments visuels</a></nav>
+  </header>
+  <main id="accueil">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Développeur d’applications</p>
+      <h1 id="title">Des idées. Du code.<br><span>Du concret.</span></h1>
+      <p>Je conçois des applications qui répondent<br class="desktop-break"> à de vrais besoins.</p>
+    </section>
+    <section id="projets" class="circuit" aria-label="Cinq projets connectés au processeur">
+      <div class="scene">
+        <svg class="wires" viewBox="0 0 1440 680" preserveAspectRatio="none" aria-hidden="true">
+          <path data-wire="1" d="M570 215H470Q450 215 450 195V192Q450 175 430 175H318"/>
+          <path data-wire="2" d="M570 310H465Q445 310 445 330V347Q445 367 425 367H318"/>
+          <path data-wire="3" d="M870 215H990Q1010 215 1010 195V125Q1010 105 1030 105H1122"/>
+          <path data-wire="4" d="M870 310H980Q1000 310 1000 330V347Q1000 367 1020 367H1122"/>
+          <path data-wire="5" d="M720 400V527"/>
+        </svg>
+        <img class="processor" src="./assets/svg/processor.svg" width="400" height="400" alt="Processeur Eliott, terminal ASCII : rust, harness, claude code, codex, python, angular21, godot, swift et kotlin">
+        <div class="project-list" role="group" aria-label="Choisir un projet">
+          <button class="project project-1" data-project="1" aria-pressed="false" aria-controls="project-detail"><img src="./assets/svg/project-web.svg" alt="" width="70" height="70"><span><strong>LaProd</strong><small>Plateforme musicale</small></span><i aria-hidden="true"></i></button>
+          <button class="project project-2" data-project="2" aria-pressed="false" aria-controls="project-detail"><img src="./assets/svg/project-chart.svg" alt="" width="70" height="70"><span><strong>FactureLe</strong><small>Devis et factures</small></span><i aria-hidden="true"></i></button>
+          <button class="project project-3" data-project="3" aria-pressed="true" aria-controls="project-detail"><img src="./assets/svg/project-mobile.svg" alt="" width="70" height="70"><span><strong>ChoreoLock</strong><small>App iOS · Android</small></span><i aria-hidden="true"></i></button>
+          <button class="project project-4" data-project="4" aria-pressed="false" aria-controls="project-detail"><img src="./assets/svg/project-shooter.svg" alt="" width="70" height="70"><span><strong>ZombieRushr</strong><small>Jeu · démo jouable</small></span><i aria-hidden="true"></i></button>
+          <button class="project project-5" data-project="5" aria-pressed="false" aria-controls="project-detail"><img src="./assets/svg/project-fight.svg" alt="" width="70" height="70"><span><strong>JackStick Chan</strong><small>Jeu · démo jouable</small></span><i aria-hidden="true"></i></button>
+        </div>
+        <img class="decor decor-top" src="./assets/svg/circuit-decor.svg" alt="" width="400" height="180">
+        <img class="decor decor-bottom" src="./assets/svg/circuit-decor.svg" alt="" width="400" height="180">
+      </div>
+      <aside id="project-detail" class="detail" aria-labelledby="detail-title">
+        <p class="detail-note" data-detail="kind">Application mobile</p>
+        <h2 id="detail-title" aria-live="polite" aria-atomic="true">ChoreoLock</h2>
+        <dl><div><dt>Le besoin</dt><dd data-detail="need"></dd></div><div><dt>Mon travail</dt><dd data-detail="work"></dd></div><div><dt>Le résultat</dt><dd data-detail="result"></dd></div></dl>
+        <div id="project-links" class="links"></div>
+      </aside>
+    </section>
+    <noscript><p>Activez JavaScript pour sélectionner les projets et lancer les démos. Les démos restent accessibles directement : <a href="./games/zombierushr/index.html">ZombieRushr</a>, <a href="./games/jackstick-chan/index.html">JackStick Chan</a>.</p></noscript>
+  </main>
+  <dialog id="game-dialog" class="game-dialog" aria-labelledby="game-title">
+    <div class="game-bar">
+      <div><strong id="game-title">Démo</strong><span id="game-controls"></span></div>
+      <div class="game-actions">
+        <button type="button" data-game-action="fullscreen">Plein écran</button>
+        <a id="game-tab" target="_blank" rel="noopener">Nouvel onglet</a>
+        <button type="button" data-game-action="close" aria-label="Fermer la démo">Fermer ✕</button>
+      </div>
+    </div>
+    <div class="game-frame"><iframe id="game-frame" title="Démo jouable" allow="autoplay; fullscreen; gamepad"></iframe></div>
+    <p class="game-note">Premier chargement : <span id="game-weight"></span>. Cliquez dans le jeu pour activer le son et le clavier.</p>
+  </dialog>
+  <footer><span>ELIOTT / Circuit vivant</span><a href="./asset-kit.html">Ouvrir la galerie des éléments</a><span>Démos jouables : Godot → WebAssembly</span></footer>
+</body>
+</html>

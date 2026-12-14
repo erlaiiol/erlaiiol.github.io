@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" role="img" aria-labelledby="processor-title processor-description">
+  <title id="processor-title">Processeur Eliott — terminal ASCII</title>
+  <desc id="processor-description">Au cœur de la puce : rust, harness, claude code, codex, python, angular21, godot, swift et kotlin.</desc>
+  <defs>
+    <linearGradient id="plate" x1="90" y1="80" x2="310" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#f7f5e9"/><stop offset="1" stop-color="#dedfcf"/></linearGradient>
+    <pattern id="pins" width="24" height="40" patternUnits="userSpaceOnUse"><path d="M7 0h10v40H7z" fill="#d5f64a"/><path d="M7 0h3v40H7z" fill="#f2f28b"/></pattern>
+    <g id="pin-row"><path d="M56 16h288v40H56z" fill="url(#pins)"/></g>
+  </defs>
+  <use href="#pin-row"/><use href="#pin-row" transform="rotate(90 200 200)"/><use href="#pin-row" transform="rotate(180 200 200)"/><use href="#pin-row" transform="rotate(270 200 200)"/>
+  <rect x="43" y="43" width="314" height="314" rx="12" fill="#18362b" stroke="#f0f2e9" stroke-width="2"/>
+  <path d="M116 64h168l52 52v168l-52 52H116l-52-52V116z" fill="url(#plate)"/>
+  <path d="M121 77h158l44 44v158l-44 44H121l-44-44V121z" stroke="#080d0c" stroke-width="3"/>
+  <g fill="#d5f64a"><circle cx="61" cy="61" r="7"/><circle cx="339" cy="61" r="7"/><circle cx="61" cy="339" r="7"/><circle cx="339" cy="339" r="7"/></g>
+  <text x="200" y="118" fill="#080d0c" font-family="'Courier New', Courier, monospace" font-size="19" font-weight="700" text-anchor="middle">[ ELIOTT ]</text>
+  <rect x="91" y="137" width="218" height="164" rx="3" fill="#080d0c" stroke="#377b59"/>
+  <g font-family="'Courier New', Courier, monospace" font-size="16" font-weight="700">
+    <text x="102" y="158" fill="#d5f64a">$ harness<tspan fill="#a9b6a5"> _</tspan></text>
+    <text x="102" y="183" fill="#f0f2e9"><tspan fill="#377b59">&gt; </tspan>rust / python</text>
+    <text x="102" y="208" fill="#d5f64a"><tspan fill="#377b59">&gt; </tspan>claude code</text>
+    <text x="102" y="233" fill="#d5f64a"><tspan fill="#377b59">&gt; </tspan>codex / angular21</text>
+    <text x="102" y="258" fill="#f0f2e9"><tspan fill="#377b59">&gt; </tspan>godot</text>
+    <text x="102" y="283" fill="#f0f2e9"><tspan fill="#377b59">&gt; </tspan>swift / kotlin</text>
+  </g>
+  <text x="200" y="321" text-anchor="middle" fill="#18362b" font-family="'Courier New', Courier, monospace" font-size="12">+---------------------+</text>
+</svg>

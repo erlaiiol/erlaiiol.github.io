@@ -1,0 +1,10 @@
+{
+  "reference": "../design/reference.png",
+  "palette": {"ink":"#080d0c","forest":"#18362b","trace":"#377b59","acid":"#d5f64a","paper":"#f0f2e9"},
+  "processor": {"vector":"svg/processor.svg","raster":"images/processor.png","viewBox":[0,0,400,400]},
+  "logo":"svg/logo.svg",
+  "icons":["svg/project-web.svg","svg/project-layers.svg","svg/project-mobile.svg","svg/project-chart.svg","svg/project-tools.svg"],
+  "decoration":"svg/circuit-decor.svg",
+  "tokens":"styles/tokens.css",
+  "notes":"Les SVG sont des reconstructions éditables. Le PNG du processeur est isolé avec ImageGen à partir de la référence approuvée. Les cartes et textes sont en HTML ; les connexions sont des tracés SVG dans la démonstration."
+}
