@@ -3,6 +3,7 @@
 const projects = [
   {
     id: '1', title: 'LaProd',
+    specs: {"stack": ["Angular", "Flask", "PostgreSQL", "Stripe Connect", "librosa", "Capacitor"], "facts": [["Démarré", "Août 2025"], ["Commission", "10 % automatique, part SACEM incluse"], ["Plateformes", "Web, iOS et Android"], ["Statut", "En ligne sur laprod.net"]]},
     details: [["Origine", "Démarré en août 2025 en Flask et Jinja, le projet est devenu un front Angular branché sur une API Flask découpée en blueprints, après une migration de SQLite vers PostgreSQL."], ["Paiements", "Stripe Connect encaisse les ventes et prélève automatiquement une commission de 10 %, en tenant compte de la part SACEM."], ["Juridique", "Les contrats de cession et de collaboration sont générés en PDF. Les aperçus audio sont filigranés pour protéger les prods avant l’achat."], ["Audio", "Un double circuit sépare l’enregistrement du retour casque pour les toplines. La chaîne de traitement comprend un de-esser calqué sur les réglages du Waves DeEsser, un autotune avec librosa, un noise gate et une EQ."], ["Sécurité", "Protection CSRF, en-têtes Flask-Talisman, limitation de débit et validation stricte des fichiers envoyés."], ["Mobile", "L’app Capacitor est publiée sur les stores, avec la même interface sombre que le site."]], kind: 'Plateforme web et mobile',
     need: 'Les musiciens et beatmakers indépendants français n’ont pas de place de marché équitable et juridiquement solide pour vendre leurs prods et collaborer.',
     work: 'Front Angular et API Flask découpée en blueprints, PostgreSQL. Paiements Stripe Connect avec commission automatique, contrats PDF générés, aperçus audio filigranés, chaîne de traitement audio (de-esser, noise gate, EQ). Sécurité : CSRF, Talisman, limitation de débit. App mobile avec Capacitor.',
@@ -11,6 +12,7 @@ const projects = [
   },
   {
     id: '2', title: 'FactureLe',
+    specs: {"stack": ["Angular", "NestJS 11", "Prisma 7", "PostgreSQL 16", "Tailwind", "Docker", "Capacitor"], "facts": [["Cible", "Artisans du bâtiment, puis petites entreprises"], ["Tarification", "Au m² ou à l’unité"], ["Essai", "Gratuit, sans carte bancaire"], ["Statut", "En ligne, app iPhone"]]},
     details: [["Pour qui", "Pensé d’abord pour les artisans du bâtiment (sols, électricité, plomberie, plaques de plâtre), l’outil s’ouvre peu à peu aux petites entreprises."], ["Facturation", "Lignes au m², avec une marge matière de +10 % ou +20 % pour les chutes, ou à l’unité. Numérotation séquentielle sans trou, totaux calculés côté serveur, export PDF."], ["Import intelligent", "Coller l’adresse d’une fiche fournisseur pré-remplit le produit à partir de ses données structurées (schema.org, Open Graph). La récupération est protégée contre le SSRF au moment exact de la connexion, ce qui bloque aussi le DNS rebinding."], ["Prestations", "La main-d’œuvre s’ajoute en ligne visible ou se répartit sur les autres lignes, au centime près. Le reste d’arrondi est attribué de façon déterministe : aucun centime perdu ni inventé."], ["Stack", "NestJS 11, Prisma 7 et PostgreSQL 16 côté serveur. Angular (composants standalone, signals, OnPush) et Tailwind côté client. Docker Compose et Nginx en production, Capacitor pour le mobile."]], kind: 'Application web et mobile',
     need: 'Les artisans et indépendants perdent du temps à rédiger leurs devis et leurs factures, souvent après coup.',
     work: 'Front Angular et API NestJS avec Prisma sur PostgreSQL. Clients, matériaux et prestations saisis une fois puis réutilisés, factures au m² ou à l’unité, export PDF. App mobile avec Capacitor.',
@@ -19,6 +21,7 @@ const projects = [
   },
   {
     id: '3', title: 'ChoreoLock',
+    specs: {"stack": ["Rust", "Swift", "Kotlin", "Jetpack Compose"], "facts": [["Plateformes", "iOS et Android"], ["Formats", "9:16, 4:5, carré, original"], ["Langues", "11"], ["Statut", "Publiée sur l’App Store et Google Play"]]},
     details: [["Moteur", "Le suivi est écrit en Rust dans une bibliothèque commune aux apps iOS et Android : un seul moteur, deux plateformes."], ["Suivi", "On touche le danseur à suivre, même à plusieurs à l’écran, ou deux danseurs en mode duo. Le suivi porte sur les articulations et la silhouette, pas seulement sur le visage, et tient quand le danseur se retourne."], ["Caméra virtuelle", "Fidélité, vitesse, stabilité, hauteur du cadrage et zoom se règlent, et des keyframes corrigent le cadre exactement où il faut."], ["Montage", "Formats original, 9:16, 4:5 et carré. Le son d’origine reste synchronisé, ou une musique le remplace, alignée automatiquement sur le rythme. Effets, ralenti, superposition et outil Professeur complètent l’export."], ["Publication", "Premium et publicité, onze langues, publiée sur l’App Store et Google Play."]], kind: 'Application mobile iOS et Android',
     need: 'En vidéo de danse, le danseur sort du cadre, surtout à plusieurs. Le recadrer à la main pour TikTok, Reels ou Shorts est long.',
     work: 'Moteur de suivi en Rust partagé entre iOS et Android : suivi des articulations et de la silhouette, caméra virtuelle réglable, keyframes, mode duo, musique recalée sur le rythme. Onze langues.',
@@ -30,6 +33,7 @@ const projects = [
   },
   {
     id: '4', title: 'ZombieRushr',
+    specs: {"stack": ["Godot 4.6", "GDScript", "LimboAI", "GUT", "AdMob", "WebAssembly"], "facts": [["Genre", "Wave-shooter 2.5D solo, hors ligne"], ["Survie", "8 étages générés"], ["Démo web", "Premier étage, 96 Mo de données"], ["Statut", "Publication mobile en préparation"]]},
     details: [["Le jeu", "Wave-shooter 2.5D solo et hors ligne : tir automatique, armes et capacités spéciales à débloquer, coéquipiers pilotés par une IA à arbres de comportement (LimboAI)."], ["Modes", "Survie : huit étages de salles générées avec boss, reliques, synergies et boutique. Infini : des vagues de plus en plus denses."], ["Méthode", "Godot 4.6 en GDScript à typage statique, tests GUT, développement par phases courtes qui se terminent chacune sur quelque chose de jouable."], ["Modèle", "Freemium, avec publicités AdMob et une version complète."], ["Version web", "Un mode démo isolé par une balise de fonctionnalité : rien ne change sur mobile. L’export WebAssembly a été allégé de 215 à 96 Mo pour passer sous la limite de GitHub Pages."]], kind: 'Jeu mobile · Godot 4',
     need: 'Un wave-shooter 2.5D solo jouable hors ligne, avec des coéquipiers IA pour retrouver la sensation d’escouade sans multijoueur.',
     work: 'Godot 4.6 en GDScript typé, IA des coéquipiers avec LimboAI, tests automatisés GUT. Étages générés, armes, reliques et boss. Pour le web : un mode démo isolé et un export allégé sous la limite de GitHub Pages.',
@@ -39,6 +43,7 @@ const projects = [
   },
   {
     id: '5', title: 'JackStick Chan',
+    specs: {"stack": ["Godot 4.7", "C#", ".NET", "GDScript (démo web)", "AdMob"], "facts": [["Campagne", "100 étapes, un maître toutes les 5"], ["Gestes martiaux", "46 à mains nues"], ["Langues", "Français, anglais, espagnol"], ["Statut", "Soumis à l’App Store et Google Play"]]},
     details: [["Le principe", "Deux boutons, gauche et droite. Chaque riposte au bon moment fait avancer le héros vers l’adversaire frappé, et tout se joue dans le timing."], ["Contenu", "Une campagne de cent étapes sur une carte peinte, en cinq provinces, avec un maître toutes les cinq étapes. S’y ajoutent un mode Sans fin et un dojo de quinze leçons."], ["Combat", "Quarante-six gestes martiaux à mains nues, des armes, des réactions anatomiques des ennemis et un hit-stop cinématique. Une difficulté adaptative apprend séparément la précision et la réactivité du joueur."], ["Direction artistique", "Rouleau peint chinois : encre brune, lavis, texture de toile vieillie et esprits animaux qui ponctuent les coups."], ["Technique", "Godot 4.7 en C#, logique pure testée hors moteur, en français, anglais et espagnol. Gratuit avec publicités et une version complète."], ["Démo web", "Le C# ne s’exporte pas en WebAssembly : la démo est un portage GDScript des règles, avec les animations du jeu extraites (de 346 à 35 Mo d’assets)."]], kind: 'Jeu de combat · Godot 4',
     need: 'Un jeu de réflexe à deux boutons : un input égale une riposte, et le timing fait tout.',
     work: 'Jeu complet en Godot C# pour iOS et Android : campagne de cent étapes, duels de maîtres, art peint à l’encre. Le C# ne s’exporte pas sur le web, alors la démo est un portage GDScript des règles qui réutilise les animations du jeu.',
@@ -58,7 +63,6 @@ const frame = document.querySelector('#game-frame');
 
 const bubble = document.querySelector('#project-detail');
 const circuit = document.querySelector('.circuit');
-const narrow = window.matchMedia('(max-width: 760px)');
 const HIDE_DELAY = 220;
 let hideTimer = 0;
 let current = null;
@@ -152,6 +156,22 @@ function fillBubble(project) {
     p.lastChild.textContent = text;
     return p;
   }));
+  const chips = bubble.querySelector('.chips');
+  chips.replaceChildren(...project.specs.stack.map((name, i) => {
+    const li = document.createElement('li');
+    li.textContent = name;
+    li.style.setProperty('--c', i);
+    return li;
+  }));
+  const facts = bubble.querySelector('.facts');
+  facts.replaceChildren(...project.specs.facts.map(([k, v], i) => {
+    const row = document.createElement('div');
+    row.style.setProperty('--c', i + project.specs.stack.length * .5);
+    row.innerHTML = '<dt></dt><dd></dd>';
+    row.firstChild.textContent = k;
+    row.lastChild.textContent = v;
+    return row;
+  }));
   const links = document.querySelector('#project-links');
   links.replaceChildren();
   if (project.game) {
@@ -193,37 +213,63 @@ dialog.addEventListener('click', event => {
 });
 dialog.addEventListener('cancel', event => { event.preventDefault(); closeGame(); });
 
-// Survol prolongé : le résumé laisse place à la description longue, qui défile seule.
-const DWELL = 2800;
-let dwellTimer = 0;
+// Trois pages par fiche : Résumé → En détail (défilement automatique) → Fiche technique.
+// Elles s’enchaînent seules tant qu’on reste ; un clic sur un onglet reprend la main.
+const tabs = [...bubble.querySelectorAll('.pager [data-page]')];
+const FIRST_PAGE_DELAY = 2800;
+let page = 1;
+let autoPages = true;
+let pageTimer = 0;
 let scrollAnim = null;
 let wheelResume = 0;
-function armDwell() {
-  clearTimeout(dwellTimer);
-  bubble.classList.remove('deep');
-  bubble.querySelector('.details').setAttribute('aria-hidden', 'true');
-  scrollAnim?.cancel(); scrollAnim = null;
-  bubble.style.setProperty('--dwell', `${DWELL}ms`);
-  dwellTimer = setTimeout(goDeep, DWELL);
-}
-function goDeep() {
-  if (!bubble.classList.contains('is-visible')) return;
-  bubble.classList.add('deep');
-  bubble.querySelector('.details').setAttribute('aria-hidden', 'false');
-  const track = bubble.querySelector('.details-track');
-  track.querySelectorAll('p > span').forEach((span, i) => decode(span, span.getAttribute('aria-label') || span.textContent, 250 + i * 160, 700));
-  const win = bubble.querySelector('.details-window');
-  requestAnimationFrame(() => {
-    const distance = track.scrollHeight - win.clientHeight;
-    if (distance <= 4 || reducedMotion.matches) return;
-    scrollAnim = track.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-distance}px)` }],
-      { duration: distance / 20 * 1000, delay: 2200, endDelay: 2600, iterations: Infinity, direction: 'alternate', easing: 'linear' });
+function setPage(n) {
+  page = n;
+  bubble.dataset.page = String(n);
+  bubble.querySelectorAll('.pane').forEach((pane, i) => pane.setAttribute('aria-hidden', String(i + 1 !== n)));
+  tabs.forEach(tab => {
+    const on = Number(tab.dataset.page) === n;
+    tab.setAttribute('aria-selected', String(on));
+    tab.classList.remove('running');
   });
+  scrollAnim?.cancel(); scrollAnim = null;
+  clearTimeout(pageTimer);
+  const track = bubble.querySelector('.details-track');
+  if (n === 2) track.querySelectorAll('p > span').forEach((span, i) => decode(span, span.getAttribute('aria-label') || span.textContent, 250 + i * 160, 700));
+  if (n === 1 || !bubble.classList.contains('is-visible')) { schedule(n, FIRST_PAGE_DELAY); return; }
+  if (n === 2) {
+    const win = bubble.querySelector('.details-window');
+    requestAnimationFrame(() => {
+      const distance = track.scrollHeight - win.clientHeight;
+      const lead = 1800, travel = Math.max(0, distance) / 22 * 1000;
+      if (distance > 4 && !reducedMotion.matches) {
+        scrollAnim = track.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-distance}px)` }],
+          autoPages ? { duration: travel, delay: lead, fill: 'forwards', easing: 'linear' }
+                    : { duration: travel, delay: lead, endDelay: 2600, iterations: Infinity, direction: 'alternate', easing: 'linear' });
+      }
+      schedule(2, lead + travel + 2400);
+    });
+  }
 }
+function schedule(n, delay) {
+  if (!autoPages || n >= 3) return;
+  const tab = tabs[n - 1];
+  tab.style.setProperty('--page-delay', `${delay}ms`);
+  void tab.offsetWidth;
+  tab.classList.add('running');
+  pageTimer = setTimeout(() => setPage(n + 1), delay);
+}
+tabs.forEach(tab => tab.addEventListener('click', event => {
+  event.stopPropagation();
+  autoPages = false;
+  setPage(Number(tab.dataset.page));
+}));
 // La molette reprend la main sur le défilement, qui repart seul ensuite.
 bubble.querySelector('.details-window').addEventListener('wheel', event => {
   if (!scrollAnim) return;
   event.preventDefault();
+  autoPages = false;
+  clearTimeout(pageTimer);
+  tabs.forEach(tab => tab.classList.remove('running'));
   scrollAnim.pause();
   scrollAnim.currentTime = Math.max(0, (scrollAnim.currentTime ?? 0) + event.deltaY * 30);
   clearTimeout(wheelResume);
@@ -238,29 +284,49 @@ function replay() {
 }
 
 // Place la bulle à côté du bouton : à droite des projets de gauche et du
-// projet du bas, à gauche des projets de droite. Sur mobile, juste dessous.
+// projet du bas, à gauche des projets de droite. Épinglée (ou sur mobile) : au centre de l’écran.
+let pinned = false;
+const veil = document.querySelector('.pin-veil');
 function placeBubble(button) {
-  if (narrow.matches) {
-    button.after(bubble);
-    bubble.dataset.side = 'below';
-    bubble.style.left = bubble.style.top = '';
-    return;
-  }
   if (bubble.parentNode !== circuit) circuit.append(bubble);
   const area = circuit.getBoundingClientRect();
-  const box = button.getBoundingClientRect();
   const width = bubble.offsetWidth;
   const height = bubble.offsetHeight;
+  if (pinned) {
+    const left = innerWidth / 2 - width / 2 - area.left;
+    const top = Math.max(8 - area.top, innerHeight / 2 - height / 2 - area.top);
+    bubble.style.left = `${left}px`;
+    bubble.style.top = `${top}px`;
+    bubble.dataset.side = 'center';
+    return;
+  }
+  const box = button.getBoundingClientRect();
   const gap = 22;
   const toLeft = button.classList.contains('project-3') || button.classList.contains('project-4');
   let left = toLeft ? box.left - area.left - gap - width : box.right - area.left + gap;
   left = Math.max(8, Math.min(left, area.width - width - 8));
   const centerY = box.top - area.top + box.height / 2;
-  const top = Math.max(0, Math.min(centerY - height / 2, area.height - height));
+  const top = Math.max(8 - area.top + 64, Math.min(centerY - height / 2, innerHeight - area.top - height - 8));
   bubble.style.left = `${left}px`;
   bubble.style.top = `${top}px`;
   bubble.style.setProperty('--tail-y', `${Math.max(24, Math.min(centerY - top, height - 24))}px`);
   bubble.dataset.side = toLeft ? 'left' : 'right';
+}
+
+// Clic : la fiche glisse au centre et y reste jusqu’à un clic ailleurs.
+function pin(button) {
+  pinned = true;
+  bubble.classList.add('pinned');
+  document.body.classList.add('is-pinned');
+  veil.classList.add('on');
+  requestAnimationFrame(() => placeBubble(button));
+}
+function unpin() {
+  if (!pinned) return;
+  pinned = false;
+  bubble.classList.remove('pinned');
+  document.body.classList.remove('is-pinned');
+  veil.classList.remove('on');
 }
 
 function showBubble(button, animate = true) {
@@ -272,15 +338,19 @@ function showBubble(button, animate = true) {
   buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
   const wasVisible = bubble.classList.contains('is-visible');
   bubble.classList.remove('is-leaving');
+  // Première apparition : pas de glissement depuis l’ancienne position.
+  if (!wasVisible) bubble.classList.add('no-move');
   if (changed) {
     fillBubble(project);
     lightWire(project.id, animate);
     if (wasVisible) replay();
-    armDwell();
-  } else if (!wasVisible) armDwell();
+  }
   placeBubble(button);
   bubble.setAttribute('aria-hidden', 'false');
   bubble.classList.add('is-visible');
+  document.body.classList.add('has-bubble');
+  if (changed || !wasVisible) { autoPages = true; setPage(1); }
+  if (!wasVisible) requestAnimationFrame(() => requestAnimationFrame(() => bubble.classList.remove('no-move')));
   shownAt = performance.now();
   if (changed) dispatchEvent(new CustomEvent('pcb:focus', { detail: { id: project.id } }));
 }
@@ -288,15 +358,17 @@ function showBubble(button, animate = true) {
 function hideBubble(now = false) {
   clearTimeout(hideTimer);
   const hide = () => {
-    clearTimeout(dwellTimer);
+    clearTimeout(pageTimer);
+    unpin();
     // Sortie : les blocs filent vers la droite en se floutant, puis la bulle s’efface.
     bubble.classList.add('is-leaving');
     bubble.classList.remove('is-visible');
+    document.body.classList.remove('has-bubble');
     clearTimeout(leaveTimer);
     leaveTimer = setTimeout(() => {
       if (bubble.classList.contains('is-visible')) return;
       bubble.classList.add('no-anim');
-      bubble.classList.remove('is-leaving', 'deep');
+      bubble.classList.remove('is-leaving');
       scrollAnim?.cancel(); scrollAnim = null;
       void bubble.offsetWidth;
       bubble.classList.remove('no-anim');
@@ -314,14 +386,13 @@ function hideBubble(now = false) {
 
 const hoverCapable = window.matchMedia('(hover: hover)');
 buttons.forEach(button => {
-  button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') showBubble(button); });
-  button.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') hideBubble(); });
-  button.addEventListener('focus', () => showBubble(button, false));
-  // Au toucher (pas de survol), un appui ouvre ou referme la bulle.
+  button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse' && !pinned) showBubble(button); });
+  button.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && !pinned) hideBubble(); });
+  button.addEventListener('focus', () => { if (!pinned && hoverCapable.matches) showBubble(button, false); });
   button.addEventListener('click', () => {
-    if (hoverCapable.matches) { showBubble(button); return; }
-    if (current === button && bubble.classList.contains('is-visible') && performance.now() - shownAt > 350) hideBubble(true);
-    else showBubble(button);
+    // Un autre projet pendant qu’une fiche est épinglée : on la remplace, toujours au centre.
+    showBubble(button);
+    pin(button);
   });
 });
 // Passer du bouton à la bulle ne la ferme pas : on peut cliquer ses liens.
@@ -344,18 +415,22 @@ bubble.addEventListener('pointermove', event => {
   card.style.setProperty('--my', `${y * 100}%`);
 });
 bubble.addEventListener('pointerleave', resetTilt);
-bubble.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') hideBubble(); });
+bubble.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && !pinned) hideBubble(); });
 document.addEventListener('focusin', event => {
-  if (current && !bubble.contains(event.target) && !event.target.closest('[data-project]')) hideBubble(true);
+  if (current && !pinned && !bubble.contains(event.target) && !event.target.closest('[data-project]')) hideBubble(true);
 });
+// Clic ailleurs : la fiche épinglée repart (et sur écran tactile, la bulle se ferme).
 document.addEventListener('pointerdown', event => {
-  if (!hoverCapable.matches && current && !bubble.contains(event.target) && !event.target.closest('[data-project]')) hideBubble(true);
+  if (!current || dialog.open || bubble.contains(event.target) || event.target.closest('[data-project]')) return;
+  if (pinned || !hoverCapable.matches) hideBubble(true);
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && current && !dialog.open) hideBubble(true);
 });
 window.addEventListener('resize', () => { if (current) placeBubble(current); });
-narrow.addEventListener('change', () => hideBubble(true));
+
+// Titre central : révélé au chargement, il s’efface quand une fiche s’ouvre.
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('intro-in')));
 
 let pointerFrame = 0;
 window.addEventListener('pointermove', event => {

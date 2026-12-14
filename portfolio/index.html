@@ -21,9 +21,9 @@
   </header>
   <main id="accueil">
     <section class="intro" aria-labelledby="title">
-      <p class="eyebrow">Développeur d’applications</p>
-      <h1 id="title">Des idées. Du code.<br><span>Du concret.</span></h1>
-      <p>Je conçois des applications qui répondent<br class="desktop-break"> à de vrais besoins.</p>
+      <p class="eyebrow"><span>Développeur d’applications</span></p>
+      <h1 id="title"><span class="w" style="--w:0">Des idées.</span> <span class="w" style="--w:1">Du code.</span> <span class="w accent" style="--w:2">Du concret.</span></h1>
+      <p class="lede">Des applications qui répondent à de vrais besoins.</p>
     </section>
     <section id="projets" class="circuit" aria-label="Cinq projets connectés au processeur">
       <div class="scene">
@@ -45,6 +45,7 @@
         <img class="decor decor-top" src="./assets/svg/circuit-decor.svg" alt="" width="400" height="180">
         <img class="decor decor-bottom" src="./assets/svg/circuit-decor.svg" alt="" width="400" height="180">
       </div>
+      <div class="pin-veil" aria-hidden="true"></div>
       <aside id="project-detail" class="detail" aria-labelledby="detail-title" aria-hidden="true">
         <div class="card">
           <div class="glass" aria-hidden="true"></div>
@@ -52,17 +53,24 @@
           <p class="detail-note anim" style="--i:0" data-detail="kind"></p>
           <h2 id="detail-title" class="anim" style="--i:1" data-text=""></h2>
           <div class="body">
-            <dl>
+            <dl class="pane pane-1">
               <div class="anim" style="--i:2"><dt>Le besoin</dt><dd data-detail="need"></dd></div>
               <div class="anim" style="--i:3"><dt>Mon travail</dt><dd data-detail="work"></dd></div>
               <div class="anim" style="--i:4"><dt>Le résultat</dt><dd data-detail="result"></dd></div>
             </dl>
-            <section class="details" aria-label="Description détaillée" aria-hidden="true">
-              <p class="details-head">En détail <span aria-hidden="true">— défilement automatique</span></p>
+            <section class="pane pane-2 details" aria-label="Description détaillée">
               <div class="details-window"><div class="details-track"></div></div>
             </section>
+            <section class="pane pane-3 specs" aria-label="Fiche technique">
+              <ul class="chips"></ul>
+              <dl class="facts"></dl>
+            </section>
           </div>
-          <div class="dwell anim" style="--i:5" aria-hidden="true"><span></span><em>Restez pour le détail complet</em></div>
+          <div class="pager anim" style="--i:5" role="tablist" aria-label="Pages de la fiche">
+            <button type="button" role="tab" data-page="1"><b>01</b> Résumé</button>
+            <button type="button" role="tab" data-page="2"><b>02</b> En détail</button>
+            <button type="button" role="tab" data-page="3"><b>03</b> Fiche technique</button>
+          </div>
           <div id="project-links" class="links anim" style="--i:6"></div>
         </div>
       </aside>
