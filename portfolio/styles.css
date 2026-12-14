@@ -333,3 +333,20 @@ body.is-pinned .circuit { z-index: 20; }
   .detail.pinned .details-window { min-height: clamp(130px, calc(100svh - 500px), 340px); max-height: clamp(130px, calc(100svh - 500px), 340px); }
   .detail .pane-1 dd { font-size: .8rem; }
 }
+
+/* Grands écrans : la page reste centrée sans que l'en-tête et le circuit se rétractent
+   (une marge automatique dans une colonne flex réduit l'élément à son contenu). */
+@media (min-width: 1600px) {
+  .header, footer { width: min(1600px, 92%); margin-left: auto; margin-right: auto; }
+  main { width: 100%; max-width: 1600px; margin-left: auto; margin-right: auto; }
+}
+/* Boîtes des projets : assez larges pour leur texte, et plus écartées du processeur. */
+@media (min-width: 761px) {
+  .project { width: max(20%, 285px); }
+  .project small { white-space: nowrap; }
+  .project-1 { left: 1%; top: calc(22% - 52px); }
+  .project-2 { left: 1%; top: calc(57% - 52px); }
+  .project-3 { right: 1%; top: calc(12% - 52px); }
+  .project-4 { right: 1%; top: calc(57% - 52px); }
+  .project-5 { left: 50%; translate: -50% 0; width: max(24%, 305px); top: 77.5%; }
+}
